@@ -196,7 +196,10 @@ void ClientRequest::extractRequestMetadata(ServerConfiguration* sb) {
     //    }
         
     }
-    
+
+    else if (startline_split[1].size() > 1 && startline_split[1].substr(0,2) == "//" ) {
+            throw NotFoundException();
+    }    
     else if (startline_split[1] == "/") {
         _resource = sb->getDocumentRoot() + _uri.getPath() + sb->getDefaultIndex();
     }
