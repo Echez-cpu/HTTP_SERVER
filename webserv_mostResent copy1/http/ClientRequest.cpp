@@ -17,6 +17,7 @@ ClientRequest::ClientRequest() {
    _request_method = NOT_SET;
     _body_bytes_read = 0;
     _resource = "";
+     _has_body = false;
     _unparsed_request = "";
     _raw_body = "";
     _redirect_required = false;
